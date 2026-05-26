@@ -28,7 +28,6 @@
     }
   }
 
-  /* Animated Canvas Canvas Area Wrapping */
   .window-canvas {
     position: relative;
     width: 100%;
@@ -43,12 +42,11 @@
     .window-canvas { background-color: #090d16; }
   }
 
-  /* Ambient Orb Animations */
   .ambient-glow-1, .ambient-glow-2 {
     position: absolute;
     border-radius: 50%;
     filter: blur(100px);
-    opacity: 0.4;
+    opacity: 0.35;
     z-index: 1;
     pointer-events: none;
   }
@@ -90,7 +88,6 @@
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
 
   .section-title {
@@ -100,19 +97,34 @@
     letter-spacing: 0.1em; 
     color: var(--text-light); 
     margin: 2.25rem 0 1rem; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
 
-  /* Combined Container for Input Definition */
+  .reset-btn {
+    font-size: 11px;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 2px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-transform: none;
+    letter-spacing: normal;
+    transition: all 0.2s;
+  }
+  .reset-btn:hover {
+    border-color: #ef4444;
+    color: #ef4444;
+  }
+
   .input-panel-card {
     background: var(--bg-sub);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
     padding: 1.5rem;
     box-shadow: inset 0 1px 2px rgba(255,255,255,0.1);
-    transition: border-color 0.25s ease;
-  }
-  .input-panel-card:hover {
-    border-color: rgba(25, 158, 117, 0.4);
   }
 
   .panel-header-layout {
@@ -126,213 +138,50 @@
     gap: 1rem;
   }
 
-  .panel-header-title {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
+  .panel-header-title { margin: 0; font-size: 16px; font-weight: 600; }
 
-  .calc-tabs { 
-    display: flex; 
-    background: var(--bg-main);
-    border: 1px solid var(--border-color); 
-    border-radius: 10px; 
-    padding: 3px;
-  }
-  
-  .calc-tab { 
-    padding: 6px 18px; 
-    font-size: 13px; 
-    cursor: pointer; 
-    background: transparent; 
-    color: var(--text-muted); 
-    border: none; 
-    outline: none; 
-    border-radius: 7px;
-    font-weight: 500;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); 
-  }
-  
-  .calc-tab:hover {
-    color: var(--text-main);
-  }
-  
-  .calc-tab.active { 
-    background: var(--primary-color); 
-    color: #fff; 
-    box-shadow: 0 4px 12px rgba(25, 158, 117, 0.25);
-  }
+  .calc-tabs { display: flex; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 10px; padding: 3px; }
+  .calc-tab { padding: 6px 18px; font-size: 13px; cursor: pointer; background: transparent; color: var(--text-muted); border: none; outline: none; border-radius: 7px; font-weight: 500; transition: all 0.25s ease; }
+  .calc-tab.active { background: var(--primary-color); color: #fff; box-shadow: 0 4px 12px rgba(25, 158, 117, 0.25); }
 
-  /* Upload & Paste Areas */
-  .drop-zone { 
-    border: 2px dashed var(--border-color); 
-    border-radius: var(--radius-md); 
-    padding: 2.5rem 1rem; 
-    text-align: center; 
-    cursor: pointer; 
-    transition: all 0.25s ease; 
-    position: relative; 
-    background: var(--bg-main);
-  }
-  
-  .drop-zone:hover, .drop-zone.drag-over { 
-    border-color: var(--primary-color); 
-    background: var(--bg-sub);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px -6px rgba(25, 158, 117, 0.15);
-  }
-  
+  .drop-zone { border: 2px dashed var(--border-color); border-radius: var(--radius-md); padding: 2.5rem 1rem; text-align: center; cursor: pointer; transition: all 0.25s ease; position: relative; background: var(--bg-main); }
+  .drop-zone:hover, .drop-zone.drag-over { border-color: var(--primary-color); background: var(--bg-sub); transform: translateY(-2px); }
   .drop-zone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-  .drop-icon { font-size: 36px; color: var(--text-light); margin-bottom: 8px; transition: color 0.2s; }
-  .drop-zone:hover .drop-icon { color: var(--primary-color); }
+  .drop-icon { font-size: 36px; color: var(--text-light); margin-bottom: 8px; }
   .drop-label { font-size: 14px; font-weight: 500; color: var(--text-muted); }
   .drop-sub { font-size: 12px; color: var(--text-light); margin-top: 4px; }
   
-  .paste-area { 
-    width: 100%; 
-    box-sizing: border-box; 
-    min-height: 120px; 
-    resize: vertical; 
-    font-size: 13px; 
-    font-family: monospace; 
-    line-height: 1.6; 
-    padding: 14px; 
-    border-radius: var(--radius-md); 
-    border: 1px solid var(--border-color); 
-    background: var(--bg-main); 
-    color: var(--text-main); 
-    outline: none; 
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-  .paste-area:focus { 
-    border-color: var(--primary-color); 
-    box-shadow: 0 0 0 3px rgba(25, 158, 117, 0.15);
-  }
+  .paste-area { width: 100%; box-sizing: border-box; min-height: 120px; resize: vertical; font-size: 13px; font-family: monospace; line-height: 1.6; padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--bg-main); color: var(--text-main); outline: none; }
+  .paste-area:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(25, 158, 117, 0.15); }
 
-  /* Interactive Elements / Sliders */
-  .control-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    margin-top: 1.5rem;
-  }
+  .control-grid { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 1.5rem; }
+  .slider-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .slider-row label { font-size: 13px; font-weight: 500; color: var(--text-muted); width: 180px; flex-shrink: 0; }
+  .slider-container-wrapper { flex: 1; display: flex; align-items: center; gap: 12px; min-width: 240px; }
+  .slider-row input[type=range] { flex: 1; accent-color: var(--primary-color); cursor: pointer; height: 6px; }
+  .slider-val { font-size: 13px; font-weight: 600; min-width: 64px; text-align: right; color: var(--text-main); background: var(--bg-main); padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border-color); }
+  .slider-source { font-size: 11px; color: var(--primary-color); font-weight: 600; background: rgba(25, 158, 117, 0.12); padding: 3px 10px; border-radius: 99px; }
 
-  .slider-row { 
-    display: flex; 
-    align-items: center; 
-    gap: 16px; 
-    flex-wrap: wrap;
-  }
-  
-  .slider-row label { 
-    font-size: 13px; 
-    font-weight: 500;
-    color: var(--text-muted); 
-    width: 180px; 
-    flex-shrink: 0; 
-  }
-  
-  .slider-container-wrapper {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 240px;
-  }
-
-  .slider-row input[type=range] { 
-    flex: 1; 
-    accent-color: var(--primary-color);
-    cursor: pointer;
-    height: 6px;
-    border-radius: 3px;
-    background: var(--border-color);
-  }
-  
-  .slider-val { 
-    font-size: 13px; 
-    font-weight: 600; 
-    min-width: 64px; 
-    text-align: right; 
-    color: var(--text-main); 
-    background: var(--bg-main);
-    padding: 4px 10px;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-  }
-  
-  .slider-source { 
-    font-size: 11px; 
-    color: var(--primary-color); 
-    font-weight: 600;
-    background: rgba(25, 158, 117, 0.12);
-    padding: 3px 10px;
-    border-radius: 99px;
-    animation: fadeIn 0.3s ease;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: scale(0.95); }
-    to { opacity: 1; transform: scale(1); }
-  }
-
-  /* Stats and Badges */
-  .calc-stats { 
-    display: grid; 
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); 
-    gap: 12px; 
-    margin-top: 1.25rem; 
-  }
-  
-  .stat-pill { 
-    background: var(--bg-main); 
-    border-radius: var(--radius-md); 
-    padding: 12px 16px; 
-    border: 1px solid var(--border-color);
-    box-shadow: 0 2px 4px rgba(0,0,0,0.01);
-  }
-  
+  .calc-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 1.25rem; }
+  .stat-pill { background: var(--bg-main); border-radius: var(--radius-md); padding: 12px 16px; border: 1px solid var(--border-color); }
   .stat-pill-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-light); margin-bottom: 4px; }
   .stat-pill-val { font-size: 18px; font-weight: 600; color: var(--text-main); }
   .stat-pill-sub { font-size: 11px; color: var(--text-light); margin-top: 2px; }
   
-  .sync-badge { 
-    display: inline-flex; 
-    align-items: center; 
-    gap: 6px; 
-    font-size: 12px; 
-    font-weight: 500;
-    color: var(--primary-color); 
-    margin-top: 12px; 
-    opacity: 0; 
-    transition: opacity 0.3s; 
-  }
+  .sync-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--primary-color); margin-top: 12px; opacity: 0; transition: opacity 0.3s; }
   .sync-badge.visible { opacity: 1; }
 
-  /* Optimizations Row */
   .toggle-row { display: flex; gap: 32px; flex-wrap: wrap; margin-top: 0.25rem; }
   .toggle-item { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 13px; font-weight: 500; color: var(--text-muted); }
-  .toggle-item input { cursor: pointer; accent-color: var(--primary-color); width: 18px; height: 18px; transition: transform 0.1s; }
-  .toggle-item:hover input { transform: scale(1.05); }
+  .toggle-item input { cursor: pointer; accent-color: var(--primary-color); width: 18px; height: 18px; }
 
-  /* Results Presentation Architecture */
   .results-table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
   .results-table th { font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-light); padding: 12px; text-align: right; border-bottom: 1px solid var(--border-color); }
   .results-table th:first-child { text-align: left; }
   .results-table td { padding: 12px; text-align: right; border-bottom: 1px solid var(--border-light); color: var(--text-main); }
   .results-table td:first-child { text-align: left; color: var(--text-muted); font-weight: 500; }
   
-  .model-header td { 
-    font-size: 12px; 
-    font-weight: 600; 
-    padding: 12px; 
-    background: var(--bg-sub); 
-    color: var(--text-muted); 
-    border-bottom: 1px solid var(--border-color); 
-    border-top: 1px solid var(--border-color);
-  }
+  .model-header td { font-size: 12px; font-weight: 600; padding: 12px; background: var(--bg-sub); color: var(--text-muted); border-bottom: 1px solid var(--border-color); border-top: 1px solid var(--border-color); }
   
   .chip { display: inline-block; font-size: 11px; padding: 4px 10px; border-radius: 6px; font-weight: 600; margin-right: 8px; vertical-align: middle; }
   .chip-haiku { background:#e1f5ee; color:#0f6e56; }
@@ -346,8 +195,7 @@
   }
 
   .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
-  .metric-card { background: var(--bg-sub); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem; transition: transform 0.2s ease, border-color 0.2s; }
-  .metric-card:hover { transform: translateY(-2px); border-color: var(--border-color); }
+  .metric-card { background: var(--bg-sub); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem; }
   .metric-label { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
   .metric-val { font-size: 24px; font-weight: 700; color: var(--text-main); letter-spacing: -0.02em; }
   .metric-sub { font-size: 11px; color: var(--text-light); margin-top: 4px; }
@@ -356,14 +204,13 @@
   .note-text { font-size: 12px; color: var(--text-light); margin-top: 2rem; line-height: 1.6; border-top: 1px solid var(--border-light); padding-top: 1.25rem; }
   .empty-state { text-align: center; padding: 1.5rem 0; color: var(--text-light); font-size: 13px; }
   
-  .csv-col-list { margin-top: 1rem; font-size: 12px; color: var(--text-muted); max-height: 120px; overflow-y: auto; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 4px 14px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.02); }
+  .csv-col-list { margin-top: 1rem; font-size: 12px; color: var(--text-muted); max-height: 120px; overflow-y: auto; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 4px 14px; }
   .csv-col-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border-light); }
   .csv-col-row:last-child { border-bottom: none; }
   .csv-col-name { font-family: monospace; font-weight: 600; color: var(--text-main); }
 </style>
 
 <div class="window-canvas">
-  <!-- Interactive Canvas Vector Orbs -->
   <div class="ambient-glow-1"></div>
   <div class="ambient-glow-2"></div>
 
@@ -385,21 +232,21 @@
           <input type="file" id="csvFile" accept=".csv,text/csv" aria-label="Upload CSV">
           <div class="drop-icon">⭱</div>
           <div class="drop-label">Drop your raw CSV file here, or browse</div>
-          <div class="drop-sub">The unified slider below updates dynamically on file ingest</div>
+          <div class="drop-sub">The entire metrics view adapts dynamically to your file constraints</div>
         </div>
-        <div id="csvResults" class="empty-state">No context payload parsed yet.</div>
+        <div id="csvResults" class="empty-state">No context payload parsed yet. Using default reference row models below.</div>
       </div>
 
       <!-- Direct Paste Segment -->
       <div id="panelPaste" style="display:none">
-        <textarea class="paste-area" id="pasteArea" placeholder="Paste a preview row, sample strings, or block content here..." oninput="onPasteInput()"></textarea>
+        <textarea class="paste-area" id="pasteArea" placeholder="Paste structural text or line rows here to map token metrics dynamically..." oninput="onPasteInput()"></textarea>
         <div class="calc-stats">
           <div class="stat-pill"><div class="stat-pill-label">Characters</div><div class="stat-pill-val" id="pChars">0</div><div class="stat-pill-sub">raw length</div></div>
           <div class="stat-pill"><div class="stat-pill-label">Words</div><div class="stat-pill-val" id="pWords">0</div><div class="stat-pill-sub">whitespace count</div></div>
           <div class="stat-pill"><div class="stat-pill-label">Calculated Tokens</div><div class="stat-pill-val" id="pTokens">0</div><div class="stat-pill-sub">~4 chars/token</div></div>
           <div class="stat-pill"><div class="stat-pill-label">Rows/Lines</div><div class="stat-pill-val" id="pLines">0</div><div class="stat-pill-sub">breaks count</div></div>
         </div>
-        <div class="sync-badge" id="pasteSyncBadge">✓ Input parameter slider synced seamlessly</div>
+        <div class="sync-badge" id="pasteSyncBadge">✓ Processing models adapted to pasted input payload</div>
       </div>
 
       <!-- Active Connected Slider Block -->
@@ -448,7 +295,10 @@
     </div>
 
     <!-- Performance Presentation Matrix -->
-    <div class="section-title">Cost Scaling Profile Matrix</div>
+    <div class="section-title">
+      <span id="matrixTitle">Cost Scaling Profile Matrix (Benchmarking Scale)</span>
+      <button class="reset-btn" id="resetDataBtn" style="display:none;" onclick="resetUploadedContent()">Clear Content</button>
+    </div>
     <div class="input-panel-card" style="padding:0.5rem 0 0; overflow:hidden;">
       <table class="results-table">
         <thead>
@@ -463,8 +313,8 @@
       </table>
     </div>
 
-    <!-- Enterprise Projection Frame -->
-    <div class="section-title">Projection Summary (1 Lakh Volume Profile)</div>
+    <!-- Dynamic Projection Frame -->
+    <div class="section-title" id="summaryHeader">Projection Summary</div>
     <div class="summary-grid" id="summaryGrid"></div>
 
     <!-- Graphical Engine Output Workspace -->
@@ -485,12 +335,16 @@ const MODELS = [
   { name:'Sonnet 4.6', chipClass:'chip-sonnet', inRate:3.00, outRate:15.00 },
   { name:'Opus 4.7',   chipClass:'chip-opus',   inRate:5.00, outRate:25.00 },
 ];
-const ROW_COUNTS = [
+
+const DEFAULT_ROW_COUNTS = [
   { label:'10K rows',    val:10000  },
   { label:'30K rows',    val:30000  },
   { label:'50K rows',    val:50000  },
   { label:'1 Lakh rows', val:100000 },
 ];
+
+// Active global state monitoring user uploaded data row conditions
+let userUploadedState = null;
 const CHARS_PER_TOKEN = 4;
 
 function switchTab(t) {
@@ -574,7 +428,16 @@ function handleCSV(text, filename, filesize) {
     </div>
   `;
 
-  syncSlider(avgTokPerRow, 'CSV Upload');
+  // Establish live runtime dimensions tracking file footprint
+  userUploadedState = {
+    source: 'csv',
+    name: shortName,
+    rowCount: rows.length,
+    tokensPerRow: avgTokPerRow
+  };
+
+  document.getElementById('resetDataBtn').style.display = 'inline-block';
+  syncSlider(avgTokPerRow, 'CSV File Profile');
 }
 
 document.getElementById('csvFile').addEventListener('change', e => {
@@ -597,22 +460,58 @@ dz.addEventListener('drop', e => {
 
 function onPasteInput() {
   const text = document.getElementById('pasteArea').value;
+  if (!text.trim()) {
+    document.getElementById('pChars').textContent  = '0';
+    document.getElementById('pWords').textContent  = '0';
+    document.getElementById('pTokens').textContent = '0';
+    document.getElementById('pLines').textContent  = '0';
+    document.getElementById('inputTokSource').style.display = 'none';
+    document.getElementById('pasteSyncBadge').classList.remove('visible');
+    userUploadedState = null;
+    document.getElementById('resetDataBtn').style.display = 'none';
+    render();
+    return;
+  }
+
   const chars  = text.length;
-  const words  = text.trim()==='' ? 0 : text.trim().split(/\s+/).length;
+  const words  = text.trim().split(/\s+/).length;
   const tokens = estTokens(chars);
-  const lines  = text==='' ? 0 : text.split(/\r?\n/).length;
+  const lines  = text.split(/\r?\n/).filter(line => line.trim().length > 0).length || 1;
+  
   document.getElementById('pChars').textContent  = chars.toLocaleString();
   document.getElementById('pWords').textContent  = words.toLocaleString();
   document.getElementById('pTokens').textContent = tokens.toLocaleString();
   document.getElementById('pLines').textContent  = lines.toLocaleString();
 
-  if (text.trim()) {
-    syncSlider(tokens, 'Pasted Data');
-    document.getElementById('pasteSyncBadge').classList.add('visible');
-  } else {
-    document.getElementById('inputTokSource').style.display = 'none';
-    document.getElementById('pasteSyncBadge').classList.remove('visible');
-  }
+  const computedTokensPerRow = Math.max(30, Math.round(tokens / lines));
+
+  userUploadedState = {
+    source: 'text',
+    name: 'Pasted Block Data',
+    rowCount: lines,
+    tokensPerRow: computedTokensPerRow
+  };
+
+  document.getElementById('resetDataBtn').style.display = 'inline-block';
+  document.getElementById('pasteSyncBadge').classList.add('visible');
+  syncSlider(computedTokensPerRow, 'Pasted Text Split');
+}
+
+function resetUploadedContent() {
+  userUploadedState = null;
+  document.getElementById('csvFile').value = '';
+  document.getElementById('pasteArea').value = '';
+  document.getElementById('csvResults').innerHTML = 'No context payload parsed yet. Using default reference row models below.';
+  document.getElementById('inputTokSource').style.display = 'none';
+  document.getElementById('pasteSyncBadge').classList.remove('visible');
+  document.getElementById('resetDataBtn').style.display = 'none';
+  
+  document.getElementById('pChars').textContent  = '0';
+  document.getElementById('pWords').textContent  = '0';
+  document.getElementById('pTokens').textContent = '0';
+  document.getElementById('pLines').textContent  = '0';
+  
+  render();
 }
 
 function getParams() {
@@ -648,13 +547,29 @@ function render() {
   const tbody = document.getElementById('tableBody');
   tbody.innerHTML = '';
   
+  // Set calculation loops based on active dataset indicators
+  let activeRanges = [];
+  if (userUploadedState) {
+    document.getElementById('matrixTitle').textContent = `Cost Analysis: Active Dataset (${userUploadedState.name})`;
+    document.getElementById('summaryHeader').textContent = `Execution Target Projections (${fmtN(userUploadedState.rowCount)} Rows Captured)`;
+    
+    // Scale tracking steps around current payload bounds
+    activeRanges = [
+      { label: `Dataset (${fmtN(userUploadedState.rowCount)} rows)`, val: userUploadedState.rowCount }
+    ];
+  } else {
+    document.getElementById('matrixTitle').textContent = 'Cost Scaling Profile Matrix (Benchmarking Scale)';
+    document.getElementById('summaryHeader').textContent = 'Projection Summary (Standard 1 Lakh Target Benchmark)';
+    activeRanges = DEFAULT_ROW_COUNTS;
+  }
+  
   MODELS.forEach(m => {
     const hdr = document.createElement('tr');
     hdr.className = 'model-header';
     hdr.innerHTML = `<td colspan="4"><span class="chip ${m.chipClass}">${m.name}</span> Rates: $${m.inRate.toFixed(2)} Base In / $${m.outRate.toFixed(2)} Out</td>`;
     tbody.appendChild(hdr);
     
-    ROW_COUNTS.forEach(rc => {
+    activeRanges.forEach(rc => {
       const { cost, totalIn, totalOut } = calcCost(p, m, rc.val);
       const tr = document.createElement('tr');
       tr.innerHTML = `<td>${rc.label}</td><td style="color:var(--text-muted)">${fmtN(totalIn)}</td><td style="color:var(--text-muted)">${fmtN(totalOut)}</td><td style="font-weight:600">${fmtCost(cost)}</td>`;
@@ -662,20 +577,25 @@ function render() {
     });
   });
 
+  // Render Projection summaries matching operational sizes
   const sg = document.getElementById('summaryGrid');
   sg.innerHTML = '';
+  const evaluationTargetVolume = userUploadedState ? userUploadedState.rowCount : 100000;
+  
   MODELS.forEach(m => {
-    const { cost } = calcCost(p, m, 100000);
+    const { cost } = calcCost(p, m, evaluationTargetVolume);
     const card = document.createElement('div');
     card.className = 'metric-card';
-    card.innerHTML = `<div class="metric-label">${m.name}</div><div class="metric-val">${fmtCost(cost)}</div><div class="metric-sub">$${(cost/100000).toFixed(4)} average / row</div>`;
+    card.innerHTML = `<div class="metric-label">${m.name}</div><div class="metric-val">${fmtCost(cost)}</div><div class="metric-sub">$${(cost/evaluationTargetVolume).toFixed(4)} average / row</div>`;
     sg.appendChild(card);
   });
 
+  // Plot variables mapping
+  const chartLabels = activeRanges.map(r => r.label);
   const colors = ['#1D9E75','#378ADD','#7F77DD'];
   const datasets = MODELS.map((m,i) => ({
     label: m.name,
-    data: ROW_COUNTS.map(rc => +calcCost(p,m,rc.val).cost.toFixed(2)),
+    data: activeRanges.map(rc => +calcCost(p,m,rc.val).cost.toFixed(2)),
     backgroundColor: colors[i],
     borderRadius: 6,
   }));
@@ -685,7 +605,7 @@ function render() {
   
   chartInst = new Chart(document.getElementById('costChart').getContext('2d'), {
     type: 'bar',
-    data: { labels: ROW_COUNTS.map(r => r.label), datasets },
+    data: { labels: chartLabels, datasets },
     options: {
       responsive: true, maintainAspectRatio: false,
       plugins: {
@@ -707,7 +627,9 @@ function render() {
 ['inputTok','outputTok','sysTok'].forEach(id => {
   document.getElementById(id).addEventListener('input', () => {
     document.getElementById(id+'Val').textContent = document.getElementById(id).value;
-    if (id==='inputTok') document.getElementById('inputTokSource').style.display = 'none';
+    if (id==='inputTok' && userUploadedState) {
+      userUploadedState.tokensPerRow = +document.getElementById(id).value;
+    }
     render();
   });
 });
